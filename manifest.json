@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Auto Speak",
+  "version": "1.1.0",
+  "description": "Tự động đọc tin nhắn cuối của Gemini. Bấm vào icon để Bật/Tắt.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Gemini Auto Speak (Bấm để Bật / Tắt)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
