@@ -36,3 +36,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
     updateBadge(changes[KEY].newValue !== false);
   }
 });
+
+// Hẹn giờ hộ content script khi tab Gemini bị ẩn (setTimeout của tab ẩn bị trình duyệt bóp)
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg?.type !== "gas-sleep") return;
+  setTimeout(sendResponse, msg.ms);
+  return true; // trả lời sau
+});
